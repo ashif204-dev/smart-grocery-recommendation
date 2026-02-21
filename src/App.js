@@ -61,31 +61,32 @@ function App() {
 
   return (
     <div className="app-container">
+      <Header />
       <h1 className="title">Smart Grocery Recommendation</h1>
-  
-      <form
-  className="search-box"
-  onSubmit={(e) => {
-    e.preventDefault();   
-    handleRecommend();    
-  }}
->
-  <input
-    type="text"
-    placeholder="Enter items (milk, bread, etc.)"
-    value={items}
-    onChange={(e) => setItems(e.target.value)}
-    className="search-input"
-  />
 
-  <button type="submit" className="search-button">
-    Recommend
-  </button>
-</form>
-  
+      <form
+        className="search-box"
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleRecommend();
+        }}
+      >
+        <input
+          type="text"
+          placeholder="Enter items (milk, bread, etc.)"
+          value={items}
+          onChange={(e) => setItems(e.target.value)}
+          className="search-input"
+        />
+
+        <button type="submit" className="search-button">
+          Recommend
+        </button>
+      </form>
+
       <div className="results-section">
         {loading && <p className="message">Finding best matches...</p>}
-  
+
         {recommendations.length > 0 && (
           <>
             <h3 className="results-title">Recommended Items</h3>
@@ -98,13 +99,13 @@ function App() {
             </div>
           </>
         )}
-  
+
         {searched && !loading && recommendations.length === 0 && (
           <p className="message">No recommendations found.</p>
         )}
       </div>
     </div>
   );
-          }  
+}
 
 export default App;
